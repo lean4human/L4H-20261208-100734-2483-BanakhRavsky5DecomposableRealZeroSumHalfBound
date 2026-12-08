@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A finite set $D \\subseteq \\mathbb{R}$ is decomposable if $D \\ne \\varnothing$ and every $x \\in D$ can be written as $x = y+w$ with $y,w \\in D$. The two summands may coincide.",
+      "id": "decomposability",
+      "lean_fragment": "def banakhRavskyProblem5Decomposable (D : Finset ℝ) : Prop :=\n  D.Nonempty ∧ ∀ x ∈ D, ∃ y ∈ D, ∃ w ∈ D, x = y + w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a given $D$, let $z(D)$ be the minimum of $|T|$ over nonempty subsets $T \\subseteq D$ satisfying $\\sum_{x\\in T}x = 0$. If there is no such subset, set $z(D)=|D|+1$.",
+      "id": "zero-sum-number",
+      "lean_fragment": "private noncomputable def banakhRavskyProblem5ZeroSizes (D : Finset ℝ) : Finset ℕ := by\n  classical\n  exact insert (D.card + 1) ((D.powerset.filter\n    (fun T => T.Nonempty ∧ (∑ x ∈ T, x) = 0)).image Finset.card)\n\n/-- The least size of a nonempty zero-sum subset, with fallback `D.card + 1`. -/\nnoncomputable def banakhRavskyProblem5Z (D : Finset ℝ) : ℕ :=\n  (banakhRavskyProblem5ZeroSizes D).min' (Finset.insert_nonempty _ _)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every finite decomposable set $D \\subseteq \\mathbb{R}$ satisfy $z(D) \\le \\frac{1}{2}|D|$?",
+      "id": "half-cardinality-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ D : Finset ℝ, banakhRavskyProblem5Decomposable D →\n    (banakhRavskyProblem5Z D : ℝ) ≤ (D.card : ℝ) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ddd3f1ef08384f1f824454636a25f2acc4143020",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition uses the paper’s nonempty decomposable finite sets, nonempty zero-sum subsets and fallback cardinality, and asserts the original universal real inequality. The ten-element zero-free counterexample from the fixed TrureTuring theorem has minimum zero-sum size six.",
+      "credit": "Taras Banakh and Alex Ravsky posed Problem 5 in Zero-sum subsets of decomposable sets in Abelian groups, arXiv:1903.03577v1 (2019), retained in v3 of 2 May 2019, Section 1, page 2. Proposition 7 and Section 3 give the bound for sizes 2 through 7. The literal singleton is an exception to the printed range. The later full zero-free refutation is TrureTuring’s BanakhRavskyProblem5.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Example 3 in Banakh and Ravsky gives families attaining the half-cardinality bound. Problem 5 asks whether the same bound holds for every finite decomposable real set.",
+      "statement": "Does every finite decomposable set $D \\subseteq \\mathbb{R}$ satisfy $z(D) \\le \\frac{1}{2}|D|$?",
+      "title": "Banakh–Ravsky Problem 5 on zero-sum subsets of decomposable real sets"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题保留原文的非空可分解有限集、非空零和子集及无此类子集时的缺省值，并断言实数上的普遍半数界。固定 TrureTuring 定理给出了十元无零反例，其最小非空零和子集大小为六。",
+      "credit": "Taras Banakh 与 Alex Ravsky 在 2019 年的 arXiv:1903.03577v1 提出第 5 问，2019 年 5 月 2 日的 v3 第 1 节第 2 页保留此问。原文 Proposition 7 和第 3 节的证明给出基数从 2 到 7 的半数界。单元素集是印刷范围的例外。后来的完整无零反例及形式化见 TrureTuring 固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 中的 BanakhRavskyProblem5.result。",
+      "motivation": "原文 Example 3 构造了达到半数界的集合族，第 5 问询问此界是否对每个有限实数可分解集合成立。",
+      "statement": "每个有限可分解集合 $D \\subseteq \\mathbb{R}$ 都满足 $z(D) \\le \\frac{1}{2}|D|$ 吗？",
+      "title": "Banakh–Ravsky 第 5 题：实数可分解集合的零和子集"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-100734-2483-BanakhRavsky5DecomposableRealZeroSumHalfBound",
+  "review_scope": {
+    "boundary_cases": "The empty set fails decomposability. The literal singleton {0} is decomposable with z = 1 and violates the bound. Proposition 7 has this singleton exception; Lemmas 14, 16, 18 and 19 supply the stated range 2 through 7. The ten-element counterexample also violates the inequality under the natural zero-free reading.",
+    "correspondence": {
+      "conclusion": "For every such D, (z(D) : ℝ) ≤ (|D| : ℝ)/2.",
+      "correspondence": "The Finset representation preserves all set elements and subsets. The powerset filter implements the exact nonempty subset condition and the natural minimum has the paper’s value because every genuine subset cardinality is at most |D|. Real coercions preserve the half-cardinality inequality. Lean independently verifies definitional equivalence with the entire pinned upstream claim.",
+      "definitions": "A finite real subset is represented by Finset ℝ. Its members admit real binary sum decompositions. The minimum is over all nonempty zero-sum subsets; the inserted D.card + 1 implements the paper’s fallback.",
+      "hypotheses": "D is finite, nonempty, and every member has a decomposition as the sum of two members. Equal summands are admitted.",
+      "reviewer": "site-review-nIN2eh-XQD7pf18_qKYjmHVJFnUpmlKigWzmlhPHgOg",
+      "scope": "The numbered question explicitly quantifies real sets, despite the introductory reference to the infinite cyclic group. The separate published sibling targets cover existence in arbitrary Abelian groups (Problems 1 and 4), the fifteen-integer bound (Problem 6), and real dilation at equality (Problem 9).",
+      "source_statement": "arXiv:1903.03577v3, Section 1, printed and PDF page 2, Problem 5, with decomposability defined on page 1 and z defined immediately before Problem 4 on page 2."
+    },
+    "dependencies": "The frozen Target.lean compiles using Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The two fixed TrureTuring modules and proof adapter were independently compiled using the same cache pins. The exact negation imports only Target and the pinned result; the axioms reported are propext, Classical.choice and Quot.sound.",
+    "domains": "All finite subsets of ℝ, with no positivity, zero-free or minimum-size restriction.",
+    "nonvacuity": "Example 3 exhibits decomposable sets attaining the proposed bound. The fixed construction at k = 3 exhibits the zero-free real set {-32,-24,-16,1,2,4,8,33,41,49}; its size is ten and its least nonempty zero-sum subset size is six.",
+    "preparer": "site-publication-ddd3f1ef08384f1f824454636a25f2acc4143020",
+    "reviewer": "site-review-nIN2eh-XQD7pf18_qKYjmHVJFnUpmlKigWzmlhPHgOg",
+    "source_sha256": "36ab75c6c0b96544b4148b3e85ece93570a26f449b47b029904a4a3782e14f8b",
+    "target_digest": "bc9f679842fee571bf0d12016fa31b6b14d07187db006f5ce97a2da843fc8c10"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Taras Banakh",
+      "Alex Ravsky"
+    ],
+    "locator": "§1, p. 2, Problem 5. Decomposability is defined in the opening paragraph on p. 1, and z(D) is defined immediately before Problem 4 on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Banakh and Ravsky posed Problem 5 in arXiv:1903.03577v3. Their Proposition 7 and §3 give the half-cardinality bound over the reals for sizes 2 through 7. The printed wording also includes the singleton {0}, which has z({0}) = 1. TrureTuring formally refutes the universal bound with a zero-free real set of size 10 and z(D) = 6. The fixed Lean source is cited above.",
+    "revision": "ddd3f1ef08384f1f824454636a25f2acc4143020",
+    "sha256": "36ab75c6c0b96544b4148b3e85ece93570a26f449b47b029904a4a3782e14f8b"
+  },
+  "source_digest": "36ab75c6c0b96544b4148b3e85ece93570a26f449b47b029904a4a3782e14f8b",
+  "sources": {
+    "README.md": {
+      "sha256": "36ab75c6c0b96544b4148b3e85ece93570a26f449b47b029904a4a3782e14f8b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Data.Finset.Max\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Basic.Real.Basic\n\nopen scoped BigOperators\n\n/-- A decomposable set is nonempty, and each element is a sum of two of its elements. -/\ndef banakhRavskyProblem5Decomposable (D : Finset ℝ) : Prop :=\n  D.Nonempty ∧ ∀ x ∈ D, ∃ y ∈ D, ∃ w ∈ D, x = y + w\n\nprivate noncomputable def banakhRavskyProblem5ZeroSizes (D : Finset ℝ) : Finset ℕ := by\n  classical\n  exact insert (D.card + 1) ((D.powerset.filter\n    (fun T => T.Nonempty ∧ (∑ x ∈ T, x) = 0)).image Finset.card)\n\n/-- The least size of a nonempty zero-sum subset, with fallback `D.card + 1`. -/\nnoncomputable def banakhRavskyProblem5Z (D : Finset ℝ) : ℕ :=\n  (banakhRavskyProblem5ZeroSizes D).min' (Finset.insert_nonempty _ _)\n\n/-- Banakh and Ravsky, arXiv:1903.03577v3, §1, p. 2, Problem 5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ D : Finset ℝ, banakhRavskyProblem5Decomposable D →\n    (banakhRavskyProblem5Z D : ℝ) ≤ (D.card : ℝ) / 2\n",
+    "state": "preparing",
+    "target_digest": "bc9f679842fee571bf0d12016fa31b6b14d07187db006f5ce97a2da843fc8c10"
+  },
+  "target_id": "proposition"
+}
