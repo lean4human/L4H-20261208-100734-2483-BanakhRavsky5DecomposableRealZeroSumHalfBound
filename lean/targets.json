@@ -24,6 +24,30 @@
           "value": "本题问，仅凭实数可分解集合的元素个数，能保证找到多小的非空零和子集。原文 Example 3 给出一族达到 $z(D)=\\frac{1}{2}|D|$ 的可分解集合，因此半数界若普遍成立，就已是紧的。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty set fails decomposability. The literal singleton {0} is decomposable with z = 1 and violates the bound. Proposition 7 has this singleton exception; Lemmas 14, 16, 18 and 19 supply the stated range 2 through 7. The ten-element counterexample also violates the inequality under the natural zero-free reading.",
+        "correspondence": {
+          "conclusion": "For every such D, (z(D) : ℝ) ≤ (|D| : ℝ)/2.",
+          "correspondence": "The Finset representation preserves all set elements and subsets. The powerset filter implements the exact nonempty subset condition and the natural minimum has the paper’s value because every genuine subset cardinality is at most |D|. Real coercions preserve the half-cardinality inequality. Lean independently verifies definitional equivalence with the entire pinned upstream claim.",
+          "definitions": "A finite real subset is represented by Finset ℝ. Its members admit real binary sum decompositions. The minimum is over all nonempty zero-sum subsets; the inserted D.card + 1 implements the paper’s fallback.",
+          "hypotheses": "D is finite, nonempty, and every member has a decomposition as the sum of two members. Equal summands are admitted.",
+          "reviewer": "site-review-nIN2eh-XQD7pf18_qKYjmHVJFnUpmlKigWzmlhPHgOg",
+          "scope": "The numbered question explicitly quantifies real sets, despite the introductory reference to the infinite cyclic group. The separate published sibling targets cover existence in arbitrary Abelian groups (Problems 1 and 4), the fifteen-integer bound (Problem 6), and real dilation at equality (Problem 9).",
+          "source_statement": "arXiv:1903.03577v3, Section 1, printed and PDF page 2, Problem 5, with decomposability defined on page 1 and z defined immediately before Problem 4 on page 2."
+        },
+        "dependencies": "The frozen Target.lean compiles using Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The two fixed TrureTuring modules and proof adapter were independently compiled using the same cache pins. The exact negation imports only Target and the pinned result; the axioms reported are propext, Classical.choice and Quot.sound.",
+        "domains": "All finite subsets of ℝ, with no positivity, zero-free or minimum-size restriction.",
+        "evidence": {
+          "audit_sha256": "5f774e0cce4563e883f0e09a696bd4b0d10a6f10a6f53a53a35e7701febcf524",
+          "owner_pull_request": 1,
+          "proposal_sha256": "caba6a15cf023c9b5498248bd4d530bc46c4a72159adb0d7bcf52f60fa25a8a4"
+        },
+        "nonvacuity": "Example 3 exhibits decomposable sets attaining the proposed bound. The fixed construction at k = 3 exhibits the zero-free real set {-32,-24,-16,1,2,4,8,33,41,49}; its size is ten and its least nonempty zero-sum subset size is six.",
+        "preparer": "site-publication-ddd3f1ef08384f1f824454636a25f2acc4143020",
+        "reviewer": "site-review-nIN2eh-XQD7pf18_qKYjmHVJFnUpmlKigWzmlhPHgOg",
+        "source_sha256": "36ab75c6c0b96544b4148b3e85ece93570a26f449b47b029904a4a3782e14f8b",
+        "target_digest": "bc9f679842fee571bf0d12016fa31b6b14d07187db006f5ce97a2da843fc8c10"
+      },
       "source": {
         "authors": [
           "Taras Banakh",
@@ -35,7 +59,7 @@
         "revision": "ddd3f1ef08384f1f824454636a25f2acc4143020",
         "sha256": "36ab75c6c0b96544b4148b3e85ece93570a26f449b47b029904a4a3782e14f8b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bc9f679842fee571bf0d12016fa31b6b14d07187db006f5ce97a2da843fc8c10"
     }
   }
