@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty set is excluded. A singleton containing zero satisfies the condition.",
+      "clause": "decomposability",
+      "conclusion": "Every element satisfies x = y + w.",
+      "definitions": "D.Nonempty and the two existential membership witnesses express D ⊆ D+D. Addition is real addition.",
+      "dependencies": "Section 1, page 1, opening definition. Finset and real addition come from Mathlib.",
+      "hypotheses": "The two summands are members of D, with equality of the summands allowed.",
+      "nonvacuity": "The real image of A(3) has ten elements and is decomposable by the fixed construction theorem.",
+      "quantifiers": "Every finite real set D is considered, with each x in D subject to the decomposition condition.",
+      "scope_and_credit": "The definition is by Banakh and Ravsky in arXiv:1903.03577v3 and already appears in v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty zero-sum subset is excluded. For a set containing zero, z is one. For a set with no nonempty zero-sum subset, z is D.card + 1.",
+      "clause": "zero-sum-number",
+      "conclusion": "Each subset size is at most D.card, so the inserted fallback becomes the minimum precisely when the filtered powerset is empty.",
+      "definitions": "The filter selects nonempty subsets with sum zero, image Finset.card lists their cardinalities, and min' takes the minimum after inserting D.card + 1.",
+      "dependencies": "Section 1, page 2, immediately before Problem 4, and Mathlib Finset powerset, filter, image and min'.",
+      "hypotheses": "T.Nonempty enforces the preceding definition in the paper. The expression uses the sum of distinct set elements.",
+      "nonvacuity": "The fixed construction theorem gives z(AReal 3) = 6, and the witness contains nonempty zero-sum subsets.",
+      "quantifiers": "D.powerset contains exactly all subsets of D, including D itself.",
+      "scope_and_credit": "The paper defines z for finite subsets of Abelian groups. The target specializes this definition to real sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The odd-cardinality bound uses real division, which is equivalent to the integer floor bound for z. The literal singleton {0} violates the inequality. The printed Proposition 7 must be restricted to sizes 2 through 7.",
+      "clause": "half-cardinality-bound",
+      "conclusion": "The result is a weak inequality of the exact zero-sum number with half the cardinality.",
+      "definitions": "The integer-valued z and cardinality are coerced to ℝ before division by two.",
+      "dependencies": "Section 1, page 2, Problem 5. Fixed upstream BanakhRavskyProblem5.claim and .result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "The hypothesis is exactly the paper’s decomposability condition. The paper includes no lower cardinality bound or zero-free restriction.",
+      "nonvacuity": "The independently compiled fixed theorem supplies the real counterexample AReal 3, with z = 6 and card = 10. This also settles the intended zero-free range.",
+      "quantifiers": "All D : Finset ℝ, with the implication from decomposability.",
+      "scope_and_credit": "Banakh and Ravsky posed this bound in 2019. Problem 6 is the separate size-15 integer question, Problems 1 and 4 ask existence in arbitrary Abelian groups, and Problem 9 asks equality classification. TrureTuring supplies the later full refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "caba6a15cf023c9b5498248bd4d530bc46c4a72159adb0d7bcf52f60fa25a8a4",
+  "repository": "lean4human/L4H-20261208-100734-2483-BanakhRavsky5DecomposableRealZeroSumHalfBound",
+  "reviewer_operation": "site-review-nIN2eh-XQD7pf18_qKYjmHVJFnUpmlKigWzmlhPHgOg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original v3 PDF and HTML agree on Problem 5 over the reals and the preceding definitions. The v1 HTML also contains the same half-cardinality question and authors. The accepted publication request, its bilingual fields, origin and versioned references agree with the frozen manuscript. The formal target quantifies finite real sets, implements nonempty decomposability and the complete zero-sum number including the fallback, and compares with the literal half-cardinality bound. The exact target digest matches the review context, the preparation target, the registered target and candidate bytes. The full paper’s other open questions have separate targets. The frozen text accurately records the original question, the small-size partial result with the singleton exception, and the subsequent zero-free refutation. The pinned result and adapter compile independently for the full frozen proposition, with definitional equality checked in Lean.",
+  "source_digest": "36ab75c6c0b96544b4148b3e85ece93570a26f449b47b029904a4a3782e14f8b",
+  "target_id": "proposition"
+}
