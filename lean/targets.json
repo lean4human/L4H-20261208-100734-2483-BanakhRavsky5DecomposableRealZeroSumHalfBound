@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-100734-2483-BanakhRavsky5DecomposableRealZeroSumHalfBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every finite decomposable set $D \\subseteq \\mathbb{R}$ satisfy $z(D) \\le \\frac{1}{2}|D|$?",
+          "title": "Banakh–Ravsky Problem 5 on zero-sum subsets of decomposable real sets",
+          "value": "This asks how small a nonempty zero-sum subset can be forced solely by the number of elements in a decomposable real set. Example 3 attains $z(D)=\\frac{1}{2}|D|$ for a family of decomposable sets, so a universal half-cardinality bound would be sharp."
+        },
+        "zh": {
+          "statement": "每个有限可分解集合 $D \\subseteq \\mathbb{R}$ 都满足 $z(D) \\le \\frac{1}{2}|D|$ 吗？",
+          "title": "Banakh–Ravsky 第 5 题：实数可分解集合的零和子集",
+          "value": "本题问，仅凭实数可分解集合的元素个数，能保证找到多小的非空零和子集。原文 Example 3 给出一族达到 $z(D)=\\frac{1}{2}|D|$ 的可分解集合，因此半数界若普遍成立，就已是紧的。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Taras Banakh",
+          "Alex Ravsky"
+        ],
+        "locator": "§1, p. 2, Problem 5. Decomposability is defined in the opening paragraph on p. 1, and z(D) is defined immediately before Problem 4 on p. 2.",
+        "path": "README.md",
+        "prior_credit": "Banakh and Ravsky posed Problem 5 in arXiv:1903.03577v3. Their Proposition 7 and §3 give the half-cardinality bound over the reals for sizes 2 through 7. The printed wording also includes the singleton {0}, which has z({0}) = 1. TrureTuring formally refutes the universal bound with a zero-free real set of size 10 and z(D) = 6. The fixed Lean source is cited above.",
+        "revision": "ddd3f1ef08384f1f824454636a25f2acc4143020",
+        "sha256": "36ab75c6c0b96544b4148b3e85ece93570a26f449b47b029904a4a3782e14f8b"
+      },
+      "state": "preparing",
+      "target_digest": "bc9f679842fee571bf0d12016fa31b6b14d07187db006f5ce97a2da843fc8c10"
+    }
+  }
 }
